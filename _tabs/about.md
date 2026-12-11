@@ -3,7 +3,6 @@ icon: fas fa-info-circle
 order: 4
 title: 关于
 layout: default
-hide_rss: true
 ---
 
 <article class="sw-about-page">
