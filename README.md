@@ -15,3 +15,11 @@
 - 本地预览：`bundle exec jekyll serve`
 - 本地校验：`tools/test.sh`
 - 向 `main` 提交后，GitHub Actions 构建并更新现有自定义域名，不需要重新设置 DNS。
+
+## 文章管理后台
+
+站内入口：[blog.gosideway.com/admin/](https://blog.gosideway.com/admin/)。
+使用 [Pages CMS](https://app.pagescms.org/) 登录 GitHub，安装时仅选此仓库。
+正文和配图分别存放在 `_posts` 和 `assets/img/uploads`。
+主分支保存即排队发布，未保存时草稿在当前浏览器；请勿把私密草稿提交到这个公开仓库。
+含 LaTeX、Kramdown 标记或折叠答案时优先使用编辑器的 Source 模式。

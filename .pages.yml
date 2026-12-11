@@ -1,0 +1,71 @@
+# Go Sideway: only the post collection and its uploads are exposed in this form.
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: 'Publish {filename}'
+      update: 'Update {filename}'
+media:
+  input: assets/img/uploads
+  output: /assets/img/uploads
+  extensions: [png, jpg, jpeg, webp, gif, avif]
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    subfolders: false
+    operations:
+      rename: false
+      delete: false
+    create:
+      label: 新建文章
+    filename:
+      template: '{year}-{month}-{day}-{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, date, categories]
+      search: [title, description, categories, tags]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: description
+        label: 摘要
+        type: text
+      - name: date
+        label: 已指定的发布时间
+        description: '可留空，站点会根据文件名取日期。对原有文章保留已有时间。'
+        type: string
+      - name: categories
+        label: 分类
+        description: '按顺序填写大类和子类，例如数一、线性代数。'
+        type: string
+        list: true
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: math
+        label: 渲染数学公式
+        type: boolean
+        default: true
+      - name: body
+        label: 正文
+        description: '有 LaTeX 公式、折叠答案或特殊格式的文章，请用 Source 模式编辑。'
+        type: rich-text
+        options:
+          format: markdown
+          html:
+            keep: [details, summary]
+          preserve:
+            - start: '$$'
+              end: '$$'
