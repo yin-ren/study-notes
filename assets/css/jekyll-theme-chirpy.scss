@@ -1,0 +1,66 @@
+---
+---
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+@use 'main{%- if jekyll.environment == "production" -%}.bundle{%- endif -%}';
+
+html {
+  --sw-ink: #16352c;
+  --sw-panel: #f3f7f4;
+  --sw-edge: #d4e4da;
+  --sw-soft: #4c645b;
+  --sw-accent: #176747;
+  --link-color: var(--sw-accent);
+  --sidebar-bg: #e9f1eb;
+  --sidebar-muted-color: #34594d;
+  --sidebar-active-color: #0f4d36;
+  --sidebar-hover-bg: #d7e7dd;
+}
+html[data-mode='dark'] {
+  --sw-ink: #e6f1e9;
+  --sw-panel: #142e27;
+  --sw-edge: #315346;
+  --sw-soft: #b5cfc2;
+  --sw-accent: #98d9b4;
+  --sidebar-bg: #132b25;
+  --sidebar-muted-color: #bdd6c9;
+  --sidebar-active-color: #b9ebcd;
+  --sidebar-hover-bg: #234137;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) {
+    --sw-ink: #e6f1e9;
+    --sw-panel: #142e27;
+    --sw-edge: #315346;
+    --sw-soft: #b5cfc2;
+    --sw-accent: #98d9b4;
+    --sidebar-bg: #132b25;
+    --sidebar-muted-color: #bdd6c9;
+    --sidebar-active-color: #b9ebcd;
+    --sidebar-hover-bg: #234137;
+  }
+}
+.study-intro {
+  padding: clamp(1.1rem, 3vw, 2.2rem);
+  margin: 1rem 0 1.25rem;
+  border: 1px solid #2c5143;
+  border-radius: 1rem;
+  color: #f0fbf3;
+  background: linear-gradient(112deg,#12352c,#234b3d);
+}
+.study-intro h2 { color: #f0fbf3; margin: .45rem 0 .65rem; line-height: 1.28; }
+.study-intro p { color: #dbefe3; margin: 0; }
+.study-kicker,.study-card-meta { font: 650 .78rem/1.5 ui-monospace,Consolas,monospace; letter-spacing: .04em; }
+.study-kicker {color:#a1dfb9; }
+.study-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.85rem;}
+.study-card {background:var(--sw-panel);color:var(--sw-ink);border:1px solid var(--sw-edge);border-radius:.85rem;padding:1rem;min-height:9.8rem;}
+.study-card-meta {display:flex;justify-content:space-between;gap:.5rem;color:var(--sw-soft)}
+.study-card h2 {font-size:1.35rem;margin:.6rem 0 .7rem;color:var(--sw-ink);}
+.study-card p {margin-bottom:.4rem;}
+.study-card .study-empty {color:var(--sw-soft);font-size:.9rem;}
+.study-card .study-posts {padding-left:1.15rem;margin:0;}
+.study-card .study-posts a {color:var(--sw-accent);text-underline-offset:.15rem;}
+main details {border:1px solid var(--sw-edge);background:var(--sw-panel);padding:.75rem 1rem;border-radius:.55rem;}
+main details summary {cursor:pointer;font-weight:650;}
+main details p {margin:.65rem 0 0;}

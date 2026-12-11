@@ -1,4 +1,33 @@
 ---
-layout: home
-# Index page
+layout: page
+title: 考研笔记
 ---
+<div class="study-intro">
+  <span class="study-kicker">SIDEWAY NOTES / 学习索引</span>
+  <h2>把容易忘的，写成下次能用的。</h2>
+  <p>一个知识点，一处易错点，一道闭卷重练题。</p>
+</div>
+{% assign subjects = "数一|英一|专业课" | split: "|" %}
+{% assign codes = "MATH|ENGLISH|MAJOR" | split: "|" %}
+<div class="study-grid">
+{% for subject in subjects %}
+  {% assign notes = site.categories[subject] %}
+  <section class="study-card" aria-labelledby="subject-{{ forloop.index }}">
+    <div class="study-card-meta"><span>{{ codes[forloop.index0] }}</span><span>{{ notes.size | default: 0 }} 篇</span></div>
+    <h2 id="subject-{{ forloop.index }}">{{ subject }}</h2>
+    {% if notes.size > 0 %}
+      <ul class="study-posts">
+      {% for post in notes limit: 4 %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      {% case subject %}
+        {% when '英一' %}<p>阅读、翻译和长难句。</p>
+        {% else %}<p>信号与系统等专业课知识点。</p>
+      {% endcase %}
+      <p class="study-empty">还没有公开笔记。</p>
+    {% endif %}
+  </section>
+{% endfor %}
+</div>

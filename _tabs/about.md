@@ -1,8 +1,10 @@
 ---
-# the default layout is 'page'
 icon: fas fa-info-circle
 order: 4
+title: 关于
 ---
+这里是 **Sideway Notes**，一个用来放考研知识笔记的小站。
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+主要分为数一、英一和专业课。每篇尽量只解决一个问题：**怎么判断、哪里容易错、能不能闭卷重做。**
+
+站内只发布自己写的笔记和原创练习，不上传私人资料或课程原件。
