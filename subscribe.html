@@ -1,0 +1,17 @@
+---
+layout: page
+title: RSS 订阅
+permalink: /subscribe/
+---
+<div class="sw-search-page">
+  <p>把下面的地址添加到 RSS 阅读器，更新就会出现在订阅列表里。</p>
+  <div class="sw-actions sw-subscribe">
+    <label for="sw-feed-url">订阅地址</label>
+    <input id="sw-feed-url" class="sw-copy-fallback" type="url" value="{{ '/feed.xml' | absolute_url }}" readonly>
+    <div class="sw-action-buttons">
+      <button class="sw-action" type="button" data-sw-copy="{{ '/feed.xml' | absolute_url }}">复制订阅地址</button>
+      <a class="sw-action" href="{{ '/feed.xml' | relative_url }}">查看订阅源</a>
+    </div>
+    <p class="sw-action-status sw-meta" role="status" aria-live="polite"></p>
+  </div>
+</div>

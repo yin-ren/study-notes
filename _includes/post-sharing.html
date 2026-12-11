@@ -1,0 +1,8 @@
+<div class="sw-actions">
+  <div class="sw-action-buttons">
+    <button class="sw-action" type="button" data-sw-copy="{{ page.url | absolute_url | escape }}">复制文章链接</button>
+    <button class="sw-action" type="button" data-sw-print>打印</button>
+  </div>
+  <span class="sw-action-status sw-meta" role="status" aria-live="polite"></span>
+  <input class="sw-copy-fallback" type="url" aria-label="文章地址" value="{{ page.url | absolute_url | escape }}" readonly hidden>
+</div>

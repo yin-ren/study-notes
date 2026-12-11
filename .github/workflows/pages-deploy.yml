@@ -31,9 +31,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          # submodules: true
-          # If using the 'assets' git submodule from Chirpy Starter, uncomment above
-          # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
+          submodules: true # Serve the theme assets from the blog domain.
 
       - name: Setup Pages
         id: pages
@@ -45,6 +43,9 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
 
+      - name: Prepare local formula fonts
+        run: bash tools/install-math-fonts.sh
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:
@@ -55,6 +56,9 @@ jobs:
           bundle exec htmlproofer _site \
             \-\-disable-external \
             \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      - name: Smoke-test the generated site
+        run: python3 tools/smoke-test.py "_site${{ steps.pages.outputs.base_path }}"
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5

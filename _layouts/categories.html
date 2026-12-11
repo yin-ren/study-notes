@@ -1,0 +1,33 @@
+---
+layout: page
+---
+<div class="sw-category-list">
+  {% assign groups = site.posts | group_by_exp: "post", "post.categories.first" | sort: "name" %}
+  {% for group in groups %}
+    {% assign name = group.name %}
+    {% if name != empty %}
+      {% capture url %}/categories/{{ name | slugify | url_encode }}/{% endcapture %}
+      {% assign subgroups = group.items | group_by_exp: "post", "post.categories[1]" | sort: "name" %}
+      <section class="sw-card sw-category-group" aria-labelledby="sw-group-{{ forloop.index }}">
+        <h2 id="sw-group-{{ forloop.index }}"><a href="{{ url | relative_url }}">{{ name | escape }}</a><span class="sw-meta">{{ group.size }} 篇</span></h2>
+        {% assign has_subgroup = false %}
+        {% for sub in subgroups %}{% if sub.name != empty %}{% assign has_subgroup = true %}{% endif %}{% endfor %}
+        {% if has_subgroup %}
+          <details open>
+            <summary>子分类</summary>
+            <ul class="sw-categories">
+              {% for sub in subgroups %}
+                {% if sub.name != empty %}
+                  {% capture sub_url %}/categories/{{ sub.name | slugify | url_encode }}/{% endcapture %}
+                  <li><a href="{{ sub_url | relative_url }}">{{ sub.name | escape }}</a><span>{{ sub.size }}</span></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </section>
+    {% endif %}
+  {% else %}
+    <p class="sw-meta">暂无分类。</p>
+  {% endfor %}
+</div>

@@ -1,0 +1,10 @@
+{% if page.previous or page.next %}
+<nav class="sw-post-navigation" aria-label="上一篇与下一篇">
+  {% if page.previous %}
+  <a class="sw-card" rel="prev" href="{{ page.previous.url | relative_url }}"><span class="sw-meta">← 上一篇</span>{{ page.previous.title | escape }}</a>
+  {% endif %}
+  {% if page.next %}
+  <a class="sw-card" rel="next" href="{{ page.next.url | relative_url }}"><span class="sw-meta">下一篇 →</span>{{ page.next.title | escape }}</a>
+  {% endif %}
+</nav>
+{% endif %}

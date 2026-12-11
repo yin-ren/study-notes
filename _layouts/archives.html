@@ -1,0 +1,21 @@
+---
+layout: page
+---
+<div class="sw-archive">
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+    <section aria-labelledby="sw-year-{{ year.name }}">
+      <h2 id="sw-year-{{ year.name }}">{{ year.name }}</h2>
+      <ul class="sw-archive-list">
+        {% for post in year.items %}
+        <li>
+          <time class="sw-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% else %}
+    <p class="sw-meta">暂无文章。</p>
+  {% endfor %}
+</div>

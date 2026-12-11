@@ -85,5 +85,8 @@ layout: compress
     {% endfor %}
 
     {% include_cached search-loader.html lang=lang %}
+    {% if page.layout == 'post' or page.url == '/subscribe/' %}
+      <script defer src="{{ '/assets/js/sideway-actions.js' | relative_url }}"></script>
+    {% endif %}
   </body>
 </html>

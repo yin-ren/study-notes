@@ -1,0 +1,2 @@
+{% comment %}Keep the publication date in the site timezone, rather than rewriting it in the reader's timezone.{% endcomment %}
+<time{% if include.class %} class="{{ include.class }}"{% endif %} datetime="{{ include.date | date_to_xmlschema }}">{{ include.date | date: '%Y-%m-%d' }}</time>

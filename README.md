@@ -11,6 +11,7 @@
 
 ## 预览与部署
 
+- 初始化本站依赖资源：`git submodule update --init assets/lib`，然后运行 `bash tools/install-math-fonts.sh`（Linux 或 Git Bash，需 Python 3）。
 - 本地预览：`bundle exec jekyll serve`
 - 本地校验：`tools/test.sh`
 - 向 `main` 提交后，GitHub Actions 构建并更新现有自定义域名，不需要重新设置 DNS。
