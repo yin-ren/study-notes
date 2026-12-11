@@ -1,8 +1,5 @@
 <footer class="sw-footer">
   <div class="sw-wrap sw-footer-inner">
     <span>© {{ 'now' | date: '%Y' }} Go Sideway</span>
-    {% unless page.url == '/' %}
-      <a href="{{ '/search/' | relative_url }}">搜索</a>
-    {% endunless %}
   </div>
 </footer>
