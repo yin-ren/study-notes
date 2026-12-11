@@ -5,6 +5,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 import json
 import sys
+from fixture_test import check_public
 
 root = Path(sys.argv[1])
 pages = ("index.html", "categories/index.html", "tags/index.html", "archives/index.html",
@@ -40,6 +41,7 @@ assert any(src.startswith("/assets/js/sideway-search.js?v=") for src in search_p
 feed = ElementTree.parse(root / "feed.xml").getroot()
 assert feed.tag == "{http://www.w3.org/2005/Atom}feed", feed.tag
 index = json.loads((root / "assets/js/data/search.json").read_text(encoding="utf-8"))
+check_public(root, empty=not index)
 for row in index:
     path = unquote(urlsplit(row["url"]).path)
     assert path.startswith("/posts/") and ".." not in path.split("/"), path

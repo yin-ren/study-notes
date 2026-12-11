@@ -60,6 +60,11 @@ jobs:
       - name: Smoke-test the generated site
         run: python3 tools/smoke-test.py "_site${{ steps.pages.outputs.base_path }}"
 
+      - name: Build and test isolated fixture sites
+        run: python3 tools/fixture_test.py
+        env:
+          JEKYLL_ENV: "production"
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:
