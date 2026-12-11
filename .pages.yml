@@ -19,7 +19,7 @@ content:
     subfolders: false
     operations:
       rename: false
-      delete: false
+      delete: true
     create:
       label: 新建文章
     filename:
