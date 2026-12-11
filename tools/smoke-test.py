@@ -34,6 +34,9 @@ home = scan(root / "index.html")
 for path in ("/categories/", "/tags/", "/archives/", "/search/", "/subscribe/"):
     assert path in home.hrefs, path
 
+search_page = scan(root / "search/index.html")
+assert any(src.startswith("/assets/js/sideway-search.js?v=") for src in search_page.scripts), search_page.scripts
+
 feed = ElementTree.parse(root / "feed.xml").getroot()
 assert feed.tag == "{http://www.w3.org/2005/Atom}feed", feed.tag
 index = json.loads((root / "assets/js/data/search.json").read_text(encoding="utf-8"))

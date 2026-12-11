@@ -4,7 +4,7 @@ title: 搜索
 permalink: /search/
 ---
 <div class="sw-search-page">
-  <form method="get" action="{{ '/search/' | relative_url }}" class="sw-search-form" role="search" id="sw-search-page-form" data-index="{{ '/assets/js/data/search.json' | relative_url }}">
+  <form method="get" action="{{ '/search/' | relative_url }}" class="sw-search-form" role="search" id="sw-search-page-form" data-index="{{ '/assets/js/data/search.json' | relative_url }}?v={{ site.time | date: '%s' }}">
     <label class="sw-sr-only" for="sw-search-query">搜索关键词</label>
     <input type="search" name="q" id="sw-search-query" placeholder="搜索标题、正文、分类或标签" enterkeyhint="search">
     <button type="submit">搜索</button>
@@ -20,4 +20,4 @@ permalink: /search/
     {% endfor %}
   </ul>
 </div>
-<script defer src="{{ '/assets/js/sideway-search.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/sideway-search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
