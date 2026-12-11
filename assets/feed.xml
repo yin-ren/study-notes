@@ -1,0 +1,35 @@
+---
+layout: compress
+permalink: /feed.xml
+---
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>{{ '/' | absolute_url | xml_escape }}</id>
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author>
+    <name>{{ site.social.name | default: site.title | xml_escape }}</name>
+    <uri>{{ '/' | absolute_url | xml_escape }}</uri>
+  </author>
+  <link rel="self" type="application/atom+xml" href="{{ page.url | absolute_url | xml_escape }}"/>
+  <link rel="alternate" type="text/html" hreflang="{{ site.alt_lang | default: site.lang | xml_escape }}" href="{{ '/' | absolute_url | xml_escape }}"/>
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version | xml_escape }}">Jekyll</generator>
+  <rights>© {{ 'now' | date: '%Y' }} {{ site.social.name | default: site.title | xml_escape }}</rights>
+  <icon>{{ '/assets/img/sideway-mark.svg' | absolute_url | xml_escape }}</icon>
+  <logo>{{ '/assets/img/sideway-mark.svg' | absolute_url | xml_escape }}</logo>
+  {% for post in site.posts limit: 5 %}
+    {% assign post_url = post.url | absolute_url %}
+    {% capture summary %}{% include post-summary.html max_length=400 %}{% endcapture %}
+    <entry>
+      <id>{{ post_url | xml_escape }}</id>
+      <title>{{ post.title | xml_escape }}</title>
+      <link rel="alternate" type="text/html" href="{{ post_url | xml_escape }}"/>
+      <published>{{ post.date | date_to_xmlschema }}</published>
+      <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+      <author><name>{{ post.author | default: site.social.name | default: site.title | xml_escape }}</name></author>
+      {% for category in post.categories %}<category term="{{ category | xml_escape }}"/>{% endfor %}
+      <summary>{{ summary | xml_escape }}</summary>
+      <content type="text/html" src="{{ post_url | xml_escape }}"/>
+    </entry>
+  {% endfor %}
+</feed>

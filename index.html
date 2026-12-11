@@ -4,6 +4,7 @@ title: 首页
 ---
 {% assign featured = site.posts | where: "slug", "taylor-order" | first %}
 {% unless featured %}{% assign featured = site.posts.first %}{% endunless %}
+{% assign recent_posts = site.posts | where_exp: "entry", "entry.url != featured.url" %}
 <div class="sw-masthead">
   <h1 class="sw-wordmark">go sideway<span class="sw-barred" aria-hidden="true">s</span></h1>
   <p class="sw-motto" lang="en">The S is barred. The rest goes sideways.</p>
@@ -18,8 +19,11 @@ title: 首页
             alt="指数曲线在零点的切线：黑色为 y = e 的 x 次方，虚线为 y = 1 + x">
         {% endif %}
         <div class="sw-feature-copy">
-          <span class="sw-meta">{{ featured.categories | join: ' / ' | escape }}</span>
           <h3>{{ featured.title | escape }}</h3>
+          <div class="sw-meta sw-entry-meta">
+            <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: '%Y-%m-%d' }}</time>
+            {% if featured.categories.size > 0 %}<span>{{ featured.categories | join: ' / ' | escape }}</span>{% endif %}
+          </div>
           {% if featured.description %}<p>{{ featured.description | escape }}</p>{% endif %}
           <span class="sw-feature-open">阅读全文 <span aria-hidden="true">↗</span></span>
         </div>
@@ -31,12 +35,14 @@ title: 首页
   <section aria-labelledby="sw-recent">
     <h2 id="sw-recent" class="sw-section-heading">最近发布</h2>
     <ul class="sw-recent-list">
-      {% for post in site.posts limit: 4 %}
+      {% for post in recent_posts limit: 3 %}
       <li>
-        <a class="sw-entry sw-card" href="{{ post.url | relative_url }}">
-          <time datetime="{{ post.date | date_to_xmlschema }}" class="sw-meta">{{ post.date | date: '%Y.%m.%d' }}</time>
+        <a class="sw-entry" href="{{ post.url | relative_url }}">
           <h3>{{ post.title | escape }}</h3>
-          <span aria-hidden="true" class="sw-entry-arrow">↗</span>
+          <div class="sw-meta sw-entry-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+            {% if post.categories.size > 0 %}<span>{{ post.categories | join: ' / ' | escape }}</span>{% endif %}
+          </div>
         </a>
       </li>
       {% endfor %}
