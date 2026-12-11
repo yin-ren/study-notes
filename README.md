@@ -1,18 +1,16 @@
-# Sideway Notes｜考研笔记
+# Go Sideway
 
 基于 [Chirpy Starter](https://github.com/cotes2020/chirpy-starter)，使用 Jekyll 和 GitHub Pages。
+线上地址：[blog.gosideway.com](https://blog.gosideway.com/)。
 
-## 写一篇笔记
+## 发布文章
 
-在 `_posts` 新建 `YYYY-MM-DD-英文短标题.md`。沿用示例的文件头：
-`categories` 第一项填「数一」「英一」或「专业课」，第二项可选。需要公式时填 `math: true`。
-还不想公开的稿件不要提交到公开仓库。
+在 `_posts` 新建 `YYYY-MM-DD-英文短标题.md`，沿用已有文章的文件头。
+`categories` 第一项是大类，第二项可选；需要数学公式时填 `math: true`。
+暂不公开的稿件请勿提交到公开仓库。
 
-## 部署
+## 预览与部署
 
-1. 在 GitHub 建一个仓库。优先使用 `<GitHub 用户名>.github.io`；如果已经有同名个人站，不覆盖它，应改为独立项目站。
-2. 把这里的站点源码提交到仓库。在 `_config.yml` 设置 `url: "https://<用户名>.github.io"`；用户站保留空 `baseurl`，项目站设置 `baseurl: "/<仓库名>"`。
-3. 在仓库的 Settings → Pages 把 Source 设为 GitHub Actions，手动运行 **Build and Deploy**（若提交后还未自动运行）。
-4. 检查部署成功再打开网页。本站没设置自定义域名，不需要修改其他 DNS 记录。
-
-[Chirpy 部署文档](https://chirpy.cotes.page/posts/getting-started/) · [写作说明](https://chirpy.cotes.page/posts/write-a-new-post/)
+- 本地预览：`bundle exec jekyll serve`
+- 本地校验：`tools/test.sh`
+- 向 `main` 提交后，GitHub Actions 构建并更新现有自定义域名，不需要重新设置 DNS。

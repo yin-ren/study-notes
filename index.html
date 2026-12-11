@@ -1,33 +1,68 @@
 ---
-layout: page
-title: 考研笔记
+layout: default
+title: 首页
 ---
-<div class="study-intro">
-  <span class="study-kicker">SIDEWAY NOTES / 学习索引</span>
-  <h2>把容易忘的，写成下次能用的。</h2>
-  <p>一个知识点，一处易错点，一道闭卷重练题。</p>
+{% assign featured = site.posts | where: "slug", "taylor-order" | first %}
+{% unless featured %}{% assign featured = site.posts.first %}{% endunless %}
+<div class="sw-masthead">
+  <h1 class="sw-wordmark">go sideway<span class="sw-barred" aria-hidden="true">s</span></h1>
 </div>
-{% assign subjects = "数一|英一|专业课" | split: "|" %}
-{% assign codes = "MATH|ENGLISH|MAJOR" | split: "|" %}
-<div class="study-grid">
-{% for subject in subjects %}
-  {% assign notes = site.categories[subject] %}
-  <section class="study-card" aria-labelledby="subject-{{ forloop.index }}">
-    <div class="study-card-meta"><span>{{ codes[forloop.index0] }}</span><span>{{ notes.size | default: 0 }} 篇</span></div>
-    <h2 id="subject-{{ forloop.index }}">{{ subject }}</h2>
-    {% if notes.size > 0 %}
-      <ul class="study-posts">
-      {% for post in notes limit: 4 %}
-        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-      {% endfor %}
-      </ul>
+<div class="sw-home-grid">
+  <section aria-labelledby="sw-featured">
+    <h2 id="sw-featured" class="sw-section-heading">精选</h2>
+    {% if featured %}
+      <a href="{{ featured.url | relative_url }}" class="sw-feature sw-card">
+        {% if featured.slug == 'taylor-order' %}
+          <img class="sw-cover" src="{{ '/assets/img/taylor-cover.svg' | relative_url }}" width="640" height="284"
+            alt="指数曲线在零点的切线：黑色为 y = e 的 x 次方，虚线为 y = 1 + x">
+        {% endif %}
+        <div class="sw-feature-copy">
+          <span class="sw-meta">{{ featured.categories | join: ' / ' | escape }}</span>
+          <h3>{{ featured.title | escape }}</h3>
+          {% if featured.description %}<p>{{ featured.description | escape }}</p>{% endif %}
+          <span class="sw-feature-open">阅读全文 <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
     {% else %}
-      {% case subject %}
-        {% when '英一' %}<p>阅读、翻译和长难句。</p>
-        {% else %}<p>信号与系统等专业课知识点。</p>
-      {% endcase %}
-      <p class="study-empty">还没有公开笔记。</p>
+      <p class="sw-meta">暂无文章。</p>
     {% endif %}
   </section>
-{% endfor %}
+  <section aria-labelledby="sw-recent">
+    <h2 id="sw-recent" class="sw-section-heading">最近发布</h2>
+    <ul class="sw-recent-list">
+      {% for post in site.posts limit: 4 %}
+      <li>
+        <a class="sw-entry sw-card" href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}" class="sw-meta">{{ post.date | date: '%Y.%m.%d' }}</time>
+          <h3>{{ post.title | escape }}</h3>
+          <span aria-hidden="true" class="sw-entry-arrow">↗</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="sw-more" href="{{ '/archives/' | relative_url }}">全部文章 <span aria-hidden="true">→</span></a>
+  </section>
+  <aside class="sw-tools" aria-label="筛选与搜索">
+    <section class="sw-card sw-tool" aria-labelledby="sw-categories">
+      <h2 id="sw-categories">分类</h2>
+      <ul class="sw-categories">
+        {% assign sorted = site.categories | sort %}
+        {% for category in sorted limit: 5 %}
+          {% assign name = category[0] %}
+          {% capture category_url %}/categories/{{ name | slugify | url_encode }}/{% endcapture %}
+          <li><a href="{{ category_url | relative_url }}">{{ name | escape }}</a><span>{{ category[1].size }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="sw-card sw-tool" aria-labelledby="sw-search">
+      <h2 id="sw-search">站内搜索</h2>
+      <form method="get" action="{{ '/search/' | relative_url }}" class="sw-search-form" role="search">
+        <label class="sw-sr-only" for="sw-query">搜索关键词</label>
+        <input id="sw-query" type="search" name="q" placeholder="输入关键词" enterkeyhint="search">
+        <button type="submit" aria-label="搜索">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.7" cy="10.7" r="5.8"/><path d="m15 15 4.8 4.8"/></svg>
+        </button>
+      </form>
+    </section>
+  </aside>
 </div>

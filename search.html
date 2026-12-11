@@ -1,0 +1,23 @@
+---
+layout: page
+title: 搜索
+permalink: /search/
+---
+<div class="sw-search-page">
+  <form method="get" action="{{ '/search/' | relative_url }}" class="sw-search-form" role="search" id="sw-search-page-form">
+    <label class="sw-sr-only" for="sw-search-query">搜索关键词</label>
+    <input type="search" name="q" id="sw-search-query" placeholder="搜索标题、分类或标签" enterkeyhint="search">
+    <button type="submit">搜索</button>
+  </form>
+  <p id="sw-search-status" class="sw-meta" role="status" aria-live="polite"></p>
+  <ul class="sw-search-list">
+    {% for post in site.posts %}
+      <li data-sw-entry data-tags="{{ post.tags | join: ' ' | escape }}">
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <span class="sw-meta">{{ post.categories | join: ' / ' | escape }}</span>
+        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+<script defer src="{{ '/assets/js/sideway-search.js' | relative_url }}"></script>

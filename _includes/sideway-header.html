@@ -1,0 +1,15 @@
+<a class="sw-skip" href="#sw-main">跳到正文</a>
+<header class="sw-header">
+  <div class="sw-wrap sw-header-inner">
+    <a class="sw-signature" href="{{ '/' | relative_url }}" aria-label="Go Sideway 首页">gosideway.com</a>
+    <nav class="sw-nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/categories/' | relative_url }}"{% if page.url contains '/categories/' %} aria-current="page"{% endif %}>分类</a>
+      <a href="{{ '/archives/' | relative_url }}"{% if page.url == '/archives/' %} aria-current="page"{% endif %}>归档</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
+      <a class="sw-icon-link" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS 订阅" title="RSS 订阅">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
