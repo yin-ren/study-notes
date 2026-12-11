@@ -17,7 +17,7 @@ layout: compress
 >
   {% include head.html lang=lang %}
 
-  <body class="sw-site{% if page.url == "/" %} sw-home{% endif %}">
+  <body class="sw-site{% if page.url == "/" %} sw-home{% elsif page.url == "/about/" %} sw-about{% endif %}">
     {% include sideway-header.html %}
     {% include sidebar.html lang=lang %}
 
