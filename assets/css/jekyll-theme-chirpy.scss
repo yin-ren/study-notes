@@ -12,7 +12,8 @@ html[data-bs-theme='light'] {
   --sw-soft: #645d55;
   --sw-edge: #e0d9d1;
   --sw-accent: #934940;
-  --sw-bar: #bd7169;
+  --sw-barred-letter: #f0bdb8;
+  --sw-barred-stroke: #e3aaa2;
   --sw-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif;
   --sw-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --sw-gutter: clamp(18px, 4vw, 54px);
@@ -150,10 +151,15 @@ html[data-bs-theme='light'] {
   letter-spacing: -.066em;
   white-space: nowrap;
 }
+.sw-site .sw-masthead .sw-motto {
+  margin: .7rem 0 0;
+  color: var(--sw-soft);
+  font: 400 clamp(.96rem, 1.45vw, 1.125rem)/1.45 var(--sw-serif);
+}
 .sw-barred {
   position: relative;
   display: inline-block;
-  color: var(--sw-bar);
+  color: var(--sw-barred-letter);
   font-weight: 400;
   font-style: italic;
   margin-left: .22em;
@@ -166,7 +172,7 @@ html[data-bs-theme='light'] {
   position: absolute;
   left: -.30em;
   top: 53%;
-  background: var(--sw-bar);
+  background: var(--sw-barred-stroke);
   transform: rotate(-46deg);
   border-radius: 999px;
 }
@@ -231,7 +237,7 @@ html[data-bs-theme='light'] {
 .sw-entry-arrow { position: absolute; top: 14px; right: 13px; color: var(--sw-accent); }
 .sw-site .sw-more { display: inline-block; margin-top: .94rem; text-decoration: none; }
 .sw-more:hover { text-decoration: underline; }
-.sw-tools { display: grid; gap: 13px; padding-top: 33px; }
+.sw-tools { padding-top: 33px; }
 .sw-tool { padding: 13px 14px; }
 .sw-home-grid .sw-tool h2 { font: 650 .9rem/1.45 var(--sw-sans); margin: 0 0 .4rem; }
 .sw-categories li { display: flex; justify-content: space-between; align-items: center; column-gap: .6rem; }
@@ -281,13 +287,12 @@ html[data-bs-theme='light'] {
 .sw-search-list li p { margin: .3rem 0 0; color: var(--sw-soft); }
 @media (max-width: 920px) {
   .sw-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sw-tools { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  .sw-tools { grid-column: 1 / -1; padding-top: 0; }
 }
 @media (max-width: 590px) {
   .sw-header-inner { align-items: flex-start; flex-direction: column; gap: 4px; padding-top: 15px; }
   .sw-nav { gap: 0 18px; }
   .sw-home-grid { grid-template-columns: 1fr; }
-  .sw-tools { grid-template-columns: 1fr; }
   .sw-masthead { padding-bottom: 2.65rem; }
   .sw-site h1.sw-wordmark { font-size: clamp(2.45rem, 12vw, 3.9rem); }
   .sw-site:not(.sw-home) main { padding-inline: 0; }
